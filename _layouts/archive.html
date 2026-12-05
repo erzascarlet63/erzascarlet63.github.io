@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="page-content">
+  <h1 class="page-title">archive</h1>
+  <p class="dim">All {{ site.posts.size }} posts, newest first.</p>
+
+  {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in posts_by_year %}
+    <h2 class="archive-year">{{ year.name }}</h2>
+    <ul class="archive-list">
+      {% for post in year.items %}
+        <li>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+          <a href="{{ post.url | relative_url }}">{{ post.title | strip }}</a>
+          {% for tag in post.tags %}<span class="archive-tag">#{{ tag }}</span>{% endfor %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</article>

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>hi, i'm {{ site.author.name }}.</h1>
+  <p>Here is where I document my thoughts and learnings whenever I feel want to... thanks for visiting!</p>
+  <p class="intro-links">[ <a href="{{ '/about/' | relative_url }}">about</a> ] [ <a href="{{ '/archive/' | relative_url }}">archive</a> ] [ <a href="mailto:{{ site.author.email }}">email</a> ]</p>
+</section>
+
+<section class="post-list">
+  <h2 class="section-title">latest posts</h2>
+
+  {% if site.posts.size == 0 %}
+    <p class="dim">No posts yet.</p>
+  {% else %}
+    {% for post in site.posts %}
+      {% include post-item.html post=post %}
+    {% endfor %}
+  {% endif %}
+</section>

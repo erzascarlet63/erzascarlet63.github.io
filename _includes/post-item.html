@@ -1,0 +1,15 @@
+<article class="post-item">
+  <div class="post-meta">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    {% if post.categories and post.categories.size > 0 %}<span class="post-cat">{{ post.categories | join: " / " }}</span>{% endif %}
+    <span>{{ post.content | number_of_words | divided_by: 180 | plus: 1 }} min</span>
+  </div>
+
+  <h3 class="post-item-title"><a href="{{ post.url | relative_url }}">{{ post.title | strip }}</a></h3>
+
+  {% if post.description %}<p class="post-desc">{{ post.description }}</p>{% endif %}
+
+  <div class="post-tags">
+    {% for tag in post.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>{% endfor %}
+  </div>
+</article>

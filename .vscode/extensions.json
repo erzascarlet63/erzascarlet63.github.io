@@ -1,3 +1,6 @@
 {
-  "recommendations": ["ms-vscode-remote.remote-containers"]
+  "recommendations": [
+    "Shopify.ruby-lsp",
+    "streetsidesoftware.code-spell-checker"
+  ]
 }

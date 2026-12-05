@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+  {% include head.html %}
+  <body>
+    <a class="skip-link" href="#main">skip to content</a>
+    <div class="page{% if page.layout == 'post' %} page--post{% endif %}">
+      {% include header.html %}
+      <main id="main" tabindex="-1">
+        {{ content }}
+      </main>
+      {% include footer.html %}
+    </div>
+
+    <script src="{{ '/assets/js/retro.js' | relative_url }}" defer></script>
+  </body>
+</html>

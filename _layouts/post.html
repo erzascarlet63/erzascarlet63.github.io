@@ -1,0 +1,47 @@
+---
+layout: default
+---
+<div class="post-layout">
+  <article class="post">
+    <header class="post-header">
+      <p class="post-path">~/posts/{{ page.title | slugify }}</p>
+      <h1 class="post-title">{{ page.title | strip }}</h1>
+
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        <span>{{ page.content | number_of_words | divided_by: 180 | plus: 1 }} min read</span>
+        {% if page.categories and page.categories.size > 0 %}<span class="post-cat">{{ page.categories | join: " / " }}</span>{% endif %}
+      </div>
+
+      <div class="post-tags">
+        {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>{% endfor %}
+      </div>
+    </header>
+
+    <div class="post-content">
+      {{ content }}
+    </div>
+
+    <nav class="post-nav" aria-label="Post navigation">
+      {% if page.previous %}
+        <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}">
+          <span>&larr; previous</span>
+          {{ page.previous.title | strip }}
+        </a>
+      {% endif %}
+      {% if page.next %}
+        <a class="post-nav-link next" href="{{ page.next.url | relative_url }}">
+          <span>next &rarr;</span>
+          {{ page.next.title | strip }}
+        </a>
+      {% endif %}
+    </nav>
+
+    <p class="post-eof">EOF · <a href="mailto:{{ site.author.email }}">email me</a> · <a href="{{ '/archive/' | relative_url }}">more posts</a></p>
+  </article>
+
+  <details class="post-toc" id="post-toc" hidden>
+    <summary class="toc-title">contents</summary>
+    <nav class="toc-nav" id="toc-nav" aria-label="On this page"></nav>
+  </details>
+</div>

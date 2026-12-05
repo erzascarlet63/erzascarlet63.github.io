@@ -1,7 +1,7 @@
 ---
 title: Graylog Deployment via Docker 
 date: 2026-08-20 00:00:00 +0800
-categories: tools,siem 
+categories: [tools, siem]
 tags: 
 description: Setting up centralized monitoring system 
 image: assets/posts/2026-08-20-Graylog/graylog1.png

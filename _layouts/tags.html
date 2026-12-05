@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% assign tags = site.tags | sort %}
+<article class="page-content">
+  <h1 class="page-title">tags</h1>
+  <p class="dim">{{ site.tags.size }} tags across {{ site.posts.size }} posts.</p>
+
+  <div class="tag-cloud">
+    {% for tag in tags %}
+      <a class="tag" href="#{{ tag[0] | slugify }}">#{{ tag[0] }} <span class="tag-count">{{ tag[1].size }}</span></a>
+    {% endfor %}
+  </div>
+
+  {% for tag in tags %}
+    <section class="tag-section">
+      <h2 id="{{ tag[0] | slugify }}">#{{ tag[0] }}</h2>
+      <ul class="archive-list">
+        {% for post in tag[1] %}
+          <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title | strip }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</article>
